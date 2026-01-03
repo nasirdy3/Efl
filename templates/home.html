@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EFL — eFootball League System</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Orbitron', 'Poppins', sans-serif;
+            background: linear-gradient(135deg, #121212 0%, #1a1a1a 100%);
+            color: #fff;
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+        
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        
+        header {
+            background: rgba(0, 0, 0, 0.5);
+            border-bottom: 2px solid #0047AB;
+            padding: 20px 0;
+            box-shadow: 0 5px 30px rgba(0, 71, 171, 0.3);
+        }
+        
+        .logo {
+            font-size: 3rem;
+            font-weight: bold;
+            text-align: center;
+            background: linear-gradient(45deg, #0047AB, #FFD700, #DC143C);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            text-shadow: 0 0 30px rgba(0, 71, 171, 0.5);
+            letter-spacing: 5px;
+        }
+        
+        .tagline {
+            text-align: center;
+            margin-top: 10px;
+            font-size: 1.2rem;
+            color: #FFD700;
+            text-transform: uppercase;
+            letter-spacing: 3px;
+        }
+        
+        .hero {
+            text-align: center;
+            padding: 80px 20px;
+            position: relative;
+        }
+        
+        .hero h1 {
+            font-size: 3.5rem;
+            margin-bottom: 20px;
+            text-shadow: 0 0 20px rgba(0, 71, 171, 0.8);
+            animation: glow 2s ease-in-out infinite alternate;
+        }
+        
+        @keyframes glow {
+            from {
+                text-shadow: 0 0 10px #0047AB, 0 0 20px #0047AB, 0 0 30px #0047AB;
+            }
+            to {
+                text-shadow: 0 0 20px #0047AB, 0 0 30px #0047AB, 0 0 40px #0047AB, 0 0 50px #FFD700;
+            }
+        }
+        
+        .hero p {
+            font-size: 1.5rem;
+            margin-bottom: 40px;
+            color: #b8c5d6;
+        }
+        
+        .btn {
+            display: inline-block;
+            padding: 15px 40px;
+            margin: 10px;
+            background: linear-gradient(45deg, #0047AB, #FFD700);
+            color: #121212;
+            text-decoration: none;
+            border-radius: 50px;
+            font-weight: bold;
+            font-size: 1.1rem;
+            transition: all 0.3s ease;
+            border: 2px solid transparent;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            cursor: pointer;
+            box-shadow: 0 5px 20px rgba(0, 71, 171, 0.4);
+        }
+        
+        .btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 30px rgba(255, 215, 0, 0.6);
+            background: linear-gradient(45deg, #FFD700, #0047AB);
+        }
+        
+        .btn-secondary {
+            background: transparent;
+            color: #FFD700;
+            border: 2px solid #FFD700;
+        }
+        
+        .btn-secondary:hover {
+            background: #FFD700;
+            color: #121212;
+        }
+        
+        .features {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            margin-top: 60px;
+        }
+        
+        .feature-card {
+            background: rgba(255, 255, 255, 0.05);
+            border: 2px solid rgba(0, 71, 171, 0.3);
+            border-radius: 15px;
+            padding: 30px;
+            transition: all 0.3s ease;
+            backdrop-filter: blur(10px);
+        }
+        
+        .feature-card:hover {
+            transform: translateY(-10px);
+            border-color: #0047AB;
+            box-shadow: 0 10px 40px rgba(0, 71, 171, 0.4);
+        }
+        
+        .feature-card h3 {
+            color: #FFD700;
+            font-size: 1.5rem;
+            margin-bottom: 15px;
+        }
+        
+        .feature-card p {
+            color: #b8c5d6;
+            line-height: 1.6;
+        }
+        
+        .stats {
+            display: flex;
+            justify-content: space-around;
+            margin: 80px 0;
+            flex-wrap: wrap;
+        }
+        
+        .stat-box {
+            text-align: center;
+            padding: 20px;
+        }
+        
+        .stat-box .number {
+            font-size: 3rem;
+            font-weight: bold;
+            color: #FFD700;
+            display: block;
+        }
+        
+        .stat-box .label {
+            font-size: 1rem;
+            color: #b8c5d6;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+        
+        footer {
+            text-align: center;
+            padding: 40px 20px;
+            background: rgba(0, 0, 0, 0.5);
+            border-top: 2px solid #0047AB;
+            margin-top: 80px;
+        }
+        
+        .admin-link {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            background: #DC143C;
+            padding: 15px 30px;
+            border-radius: 50px;
+            text-decoration: none;
+            color: white;
+            font-weight: bold;
+            box-shadow: 0 5px 20px rgba(220, 20, 60, 0.5);
+            transition: all 0.3s ease;
+        }
+        
+        .admin-link:hover {
+            transform: scale(1.1);
+            box-shadow: 0 10px 30px rgba(220, 20, 60, 0.7);
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="container">
+            <div class="logo">EFL</div>
+            <div class="tagline">Where Mobile Gamers Play Like Pros</div>
+        </div>
+    </header>
+    
+    <div class="container">
+        <div class="hero">
+            <h1>EFL — eFootball League System</h1>
+            <p>Where Mobile Gamers Play Like Pros</p>
+            <a href="#" class="btn">Join as Player</a>
+            <a href="#" class="btn btn-secondary">Join as Fan</a>
+        </div>
+        
+        <div class="stats">
+            <div class="stat-box">
+                <span class="number">0</span>
+                <span class="label">Active Players</span>
+            </div>
+            <div class="stat-box">
+                <span class="number">0</span>
+                <span class="label">Matches Played</span>
+            </div>
+            <div class="stat-box">
+                <span class="number">0</span>
+                <span class="label">Active Leagues</span>
+            </div>
+            <div class="stat-box">
+                <span class="number">0</span>
+                <span class="label">Fans</span>
+            </div>
+        </div>
+        
+        <div class="features">
+            <div class="feature-card">
+                <h3>🏆 Competitive Leagues</h3>
+                <p>Join structured tournaments and leagues. Compete for rankings, trophies, and glory in multiple divisions.</p>
+            </div>
+            
+            <div class="feature-card">
+                <h3>🎥 Match Recording</h3>
+                <p>Every match is automatically recorded and uploaded. Review your gameplay and share highlights with fans.</p>
+            </div>
+            
+            <div class="feature-card">
+                <h3>🗣️ Live Voice Chat</h3>
+                <p>Communicate with opponents during matches using integrated voice chat. Build connections and rivalries.</p>
+            </div>
+            
+            <div class="feature-card">
+                <h3>📊 Real-time Standings</h3>
+                <p>Track your position in live leaderboards. See stats, rankings, and performance metrics update in real-time.</p>
+            </div>
+            
+            <div class="feature-card">
+                <h3>👥 Fan Engagement</h3>
+                <p>Fans can follow matches, comment, react, and support their favorite players throughout the competition.</p>
+            </div>
+            
+            <div class="feature-card">
+                <h3>✅ Admin Moderation</h3>
+                <p>Fair play enforced by admins and moderators. All matches verified and disputes handled professionally.</p>
+            </div>
+        </div>
+    </div>
+    
+    <footer>
+        <p>&copy; 2025 EFL — eFootball League System. All rights reserved.</p>
+        <p>Where Mobile Gamers Play Like Pros | Built with Django & Flutter</p>
+    </footer>
+    
+    <a href="/admin/" class="admin-link">Admin Panel</a>
+</body>
+</html>

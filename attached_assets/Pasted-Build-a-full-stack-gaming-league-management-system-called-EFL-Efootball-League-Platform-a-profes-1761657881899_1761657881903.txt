@@ -1,0 +1,209 @@
+Build a full-stack gaming league management system called EFL (Efootball League Platform) — a professional web and mobile app designed for managing and showcasing eFootball gaming tournaments and leagues. The system should have a Django + Django REST Framework backend, a responsive web frontend, and a Flutter app that all work together under a unified design and brand identity.
+
+
+---
+
+🎮 Core Concept
+
+EFL is an independent community-based eFootball tournament system, not affiliated with Konami, designed to let players, fans, and admins enjoy structured eFootball competitions safely and fairly.
+
+Players join the community as fans first, then apply to become players when the admin opens registration for new tournaments or leagues. The system records results, manages rankings, and automatically updates league tables and stats — creating a professional experience similar to real-world football leagues.
+
+
+---
+
+⚙️ System Structure
+
+Backend:
+
+Use Django + Django REST Framework for models, API endpoints, and business logic.
+
+API must not be public — keep it hidden from the web UI but accessible for the Flutter app.
+
+Include a .README explaining how to connect to the private API for future app integration.
+
+Use PostgreSQL as the database.
+
+Use Cloudinary or another cloud storage for match media uploads (screenshots, clips, highlights).
+
+Include serializers and basic CRUD views for all major models.
+
+
+Frontend (Web):
+
+Built with Django templates or a modern JS frontend (if Replit supports).
+
+Reflect the EFL brand with professional gaming aesthetics (eFootball-style) — colors like royal blue, metallic silver, and electric purple for a vibrant esports vibe.
+
+Clean, intuitive navigation and mobile-friendly layout.
+
+Focus on showing live standings, fixtures, results, leaderboards, and highlight clips.
+
+Fans can browse but need to register to comment, like, or follow leagues.
+
+
+Flutter App:
+
+Mirrors the website look and feel for consistent brand identity.
+
+Integrates with backend via private API.
+
+Allows fans to view standings, fixtures, and highlights, and chat with other users.
+
+Allows approved players to record their matches (with permission) using background screen and voice capture — but no overlays or interaction with the game screen to avoid eFootball’s third-party detection.
+
+Automatically uploads match clips to backend storage when recording ends.
+
+Enables voice chat between registered players (WebRTC or Agora recommended).
+
+
+
+---
+
+🧩 Main Features
+
+👑 Admin & Moderation
+
+Admin dashboard to manage leagues, tournaments, and teams.
+
+Ability to create multiple leagues: e.g., EFL Champions League, EFL Super Cup, EFL Ultimate League, etc.
+
+Set number of teams (players) allowed per league.
+
+Assign moderators to assist with fair play reviews, dispute resolution, and report handling.
+
+Control registration periods — can “Open Player Application Portal” or close it anytime.
+
+View all players, fans, match results, and upload highlights manually if needed.
+
+
+⚽ Player System
+
+Users register as fans first — they can browse and follow leagues.
+
+When the admin opens a tournament, fans can apply to become players.
+
+Player approval is automatic once the portal is open; otherwise, the system locks the portal if the set of team reaches limits set by admin for the particular competition or tournament he opens portal for “Apply as Player” feature.
+
+Player profiles show their stats, wins, losses, goals, and media highlights.
+
+Optional automatic ranking system based on points (3-win, 1-draw, 0-loss).
+
+
+🏆 League & Match Management
+
+Admin can create and manage leagues, fixtures, and match schedules.
+
+Results can be uploaded or entered manually.
+
+League tables auto-update with points and goal differences.
+
+Match detail pages show media, stats, and comments.
+
+Include “Recent Results,” “Upcoming Fixtures,” and “Top Players” sections.
+
+
+📹 Match Recording & Media
+
+Flutter app asks permission to record screen and microphone during matches.
+
+Runs in the background, no overlay, to avoid triggering eFootball’s third-party app detection.
+
+Stops recording when match ends (manual or timed).
+
+Uploads automatically to cloud storage linked with backend (e.g., Cloudinary).
+
+Website and app display highlights in a gallery.
+
+
+🗣️ Communication & Social
+
+Built-in voice chat system for registered users (especially players).
+
+Text chat for fans, forums per league or tournament.
+
+Comment section on match pages and highlight clips.
+
+Push notifications for match reminders, results, and new tournaments.
+
+
+👥 Fan Experience
+
+Fans can browse leagues, watch highlights, comment, and follow favorite players.
+
+Registration required to engage, but not to view public content.
+
+Include “Fan Zone” with polls, MVP votes, and match predictions.
+
+
+
+---
+
+🎨 Design & Brand Identity
+
+Professional eFootball gaming aesthetic.
+
+Smooth transitions, player cards, and highlight sections styled like esports overlays.
+
+Responsive design for mobile and desktop.
+
+Unified logo and typography across web and app.
+
+
+
+---
+
+🧠 Extra Smart Features 
+
+Auto-generate highlight reels (using top clips per match).
+
+AI-powered fair play detection (flag unusual match results for moderator review).
+
+Player XP and level system to gamify participation.
+
+In-app achievements and badges.
+
+Season archive system — view past leagues, champions, and best players.
+
+“Fan Leaderboard” showing most active supporters.
+
+Admin analytics dashboard showing player engagement and content stats.
+
+
+
+---
+
+🗂️ Technical Requirements for Replit
+
+Create two environments:
+
+1. Web environment → Django backend + web frontend
+
+
+2. App environment → Flutter mobile app connected via API
+
+
+
+Backend should expose:
+
+api/v1/ for internal use (hidden)
+
+Web routes for frontend pages
+
+
+Include a .README file that documents:
+
+How to connect the Flutter app to the API
+
+How to manage API tokens or keys
+
+How to run both environments locally or in production
+
+
+
+
+---
+
+🏁 Goal
+
+Deliver a clean, professional EFL V2 platform where the web and app share the same ecosystem, the brand looks unified, and both players and fans feel immersed in a real esports experience — with automation, recording, and fairness as the foundation.

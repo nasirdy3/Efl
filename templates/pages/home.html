@@ -1,0 +1,142 @@
+{% extends 'base.html' %}
+
+{% block title %}Home - EFL — eFootball League System{% endblock %}
+
+{% block content %}
+<div class="container">
+    <div class="hero-section">
+        <h1 class="hero-title">EFL</h1>
+        <p class="hero-subtitle">Where Mobile Gamers Play Like Pros</p>
+        <p style="color: var(--text-light); max-width: 700px; margin: 0 auto;">
+            Join the ultimate eFootball League System. Compete in professional-grade tournaments, climb the rankings, and showcase your skills in verified matches with real-time standings and live highlights.
+        </p>
+    </div>
+
+    {% if live_matches %}
+    <section style="margin-bottom: 60px;">
+        <h2 class="section-title">🔴 Live Matches</h2>
+        <div class="grid grid-2">
+            {% for match in live_matches %}
+            <div class="match-card">
+                <div class="match-header">
+                    <span class="match-competition">{{ match.competition.name }}</span>
+                    <span class="live-indicator">LIVE</span>
+                </div>
+                <div class="match-players">
+                    <div style="flex: 1;">
+                        <div class="player-name">{{ match.home_player.username }}</div>
+                        <div style="font-size: 0.85rem; color: var(--text-light); opacity: 0.7;">{{ match.home_player.team_name }}</div>
+                    </div>
+                    <div class="match-score">
+                        {{ match.home_score|default:"0" }} - {{ match.away_score|default:"0" }}
+                    </div>
+                    <div style="flex: 1; text-align: right;">
+                        <div class="player-name">{{ match.away_player.username }}</div>
+                        <div style="font-size: 0.85rem; color: var(--text-light); opacity: 0.7;">{{ match.away_player.team_name }}</div>
+                    </div>
+                </div>
+                <div style="text-align: center; margin-top: 15px;">
+                    <a href="{% url 'match_detail' match.id %}" class="btn btn-primary">Watch Live</a>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+    </section>
+    {% endif %}
+
+    <section style="margin-bottom: 60px;">
+        <h2 class="section-title">Upcoming Matches</h2>
+        <div class="grid grid-2">
+            {% for match in upcoming_matches %}
+            <div class="match-card">
+                <div class="match-header">
+                    <span class="match-competition">{{ match.competition.name }}</span>
+                    <span style="font-family: 'Roboto Mono', monospace; font-size: 0.85rem; color: var(--accent-color);">
+                        {{ match.scheduled_time|date:"M d, H:i" }}
+                    </span>
+                </div>
+                <div class="match-players">
+                    <div style="flex: 1;">
+                        <div class="player-name">{{ match.home_player.username }}</div>
+                    </div>
+                    <div style="font-size: 1.5rem; color: var(--text-light);">VS</div>
+                    <div style="flex: 1; text-align: right;">
+                        <div class="player-name">{{ match.away_player.username }}</div>
+                    </div>
+                </div>
+            </div>
+            {% empty %}
+            <div class="card" style="grid-column: 1 / -1; text-align: center; padding: 40px;">
+                <p style="color: var(--text-light); opacity: 0.7;">No upcoming matches scheduled</p>
+            </div>
+            {% endfor %}
+        </div>
+    </section>
+
+    <div class="grid grid-2" style="margin-bottom: 60px;">
+        <section>
+            <h2 class="section-title" style="font-size: 2rem;">Recent Results</h2>
+            {% for match in recent_results %}
+            <div class="match-card" style="margin-bottom: 15px;">
+                <div class="match-players">
+                    <div style="flex: 1;">
+                        <div class="player-name" style="font-size: 1.1rem;">{{ match.home_player.username }}</div>
+                    </div>
+                    <div style="font-family: 'Orbitron', sans-serif; font-size: 1.5rem; font-weight: 700; color: var(--primary-color);">
+                        {{ match.home_score }} - {{ match.away_score }}
+                    </div>
+                    <div style="flex: 1; text-align: right;">
+                        <div class="player-name" style="font-size: 1.1rem;">{{ match.away_player.username }}</div>
+                    </div>
+                </div>
+            </div>
+            {% empty %}
+            <div class="card" style="text-align: center; padding: 30px;">
+                <p style="color: var(--text-light); opacity: 0.7;">No completed matches yet</p>
+            </div>
+            {% endfor %}
+        </section>
+
+        <section>
+            <h2 class="section-title" style="font-size: 2rem;">Top Players</h2>
+            <div class="card">
+                {% for player in top_players %}
+                <div style="display: flex; justify-content: space-between; align-items: center; padding: 12px; border-bottom: 1px solid rgba(0, 71, 171, 0.1);">
+                    <div style="display: flex; align-items: center; gap: 15px;">
+                        <span class="position {% if forloop.counter <= 3 %}top-3{% endif %}">{{ forloop.counter }}</span>
+                        <a href="{% url 'player_profile' player.id %}" style="color: var(--text-white); text-decoration: none; font-weight: 600;">
+                            {{ player.username }}
+                        </a>
+                    </div>
+                    <div style="text-align: right;">
+                        <div style="color: var(--accent-color); font-weight: 600;">{{ player.wins }}W</div>
+                        <div style="font-size: 0.85rem; color: var(--text-light); opacity: 0.7;">{{ player.games_played }} Games</div>
+                    </div>
+                </div>
+                {% empty %}
+                <div style="text-align: center; padding: 30px;">
+                    <p style="color: var(--text-light); opacity: 0.7;">No players yet</p>
+                </div>
+                {% endfor %}
+            </div>
+        </section>
+    </div>
+
+    {% if recent_highlights %}
+    <section>
+        <h2 class="section-title">🎬 Latest Highlights</h2>
+        <div class="grid grid-4">
+            {% for highlight in recent_highlights %}
+            <div class="card">
+                <div style="aspect-ratio: 16/9; background: rgba(0, 212, 255, 0.1); border-radius: 8px; margin-bottom: 15px; display: flex; align-items: center; justify-content: center;">
+                    <span style="font-size: 3rem; opacity: 0.3;">▶</span>
+                </div>
+                <div style="font-weight: 600; margin-bottom: 8px;">{{ highlight.fixture.match_id }}</div>
+                <div style="font-size: 0.85rem; color: var(--text-light); opacity: 0.8;">{{ highlight.views_count }} views</div>
+            </div>
+            {% endfor %}
+        </div>
+    </section>
+    {% endif %}
+</div>
+{% endblock %}

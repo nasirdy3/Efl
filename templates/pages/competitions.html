@@ -1,0 +1,62 @@
+{% extends 'base.html' %}
+
+{% block title %}Competitions - EFL{% endblock %}
+
+{% block content %}
+<div class="container">
+    <h1 class="section-title">🏆 Competitions</h1>
+
+    <div class="grid grid-3">
+        {% for competition in competitions %}
+        <div class="card">
+            <div style="margin-bottom: 15px;">
+                <h3 style="font-family: 'Orbitron', sans-serif; font-size: 1.5rem; color: var(--primary-color); margin-bottom: 8px;">
+                    {{ competition.name }}
+                </h3>
+                <div style="display: inline-block; padding: 4px 12px; background: rgba(0, 212, 255, 0.1); border-radius: 12px; font-size: 0.85rem; color: var(--accent-color); margin-bottom: 10px;">
+                    {{ competition.get_competition_type_display }}
+                </div>
+            </div>
+            
+            {% if competition.description %}
+            <p style="color: var(--text-light); opacity: 0.8; margin-bottom: 15px; font-size: 0.95rem;">
+                {{ competition.description|truncatewords:20 }}
+            </p>
+            {% endif %}
+
+            <div style="display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; margin-bottom: 15px; padding: 15px; background: rgba(0, 212, 255, 0.05); border-radius: 8px;">
+                <div>
+                    <div style="font-size: 0.8rem; color: var(--text-light); opacity: 0.7;">Format</div>
+                    <div style="font-weight: 600; color: var(--text-white);">{{ competition.get_format_display }}</div>
+                </div>
+                <div>
+                    <div style="font-size: 0.8rem; color: var(--text-light); opacity: 0.7;">Season</div>
+                    <div style="font-weight: 600; color: var(--text-white);">{{ competition.season.name }}</div>
+                </div>
+                <div>
+                    <div style="font-size: 0.8rem; color: var(--text-light); opacity: 0.7;">Start Date</div>
+                    <div style="font-weight: 600; color: var(--text-white);">{{ competition.start_date|date:"M d, Y" }}</div>
+                </div>
+                <div>
+                    <div style="font-size: 0.8rem; color: var(--text-light); opacity: 0.7;">Status</div>
+                    <div style="font-weight: 600; color: {% if competition.is_active %}var(--accent-color){% else %}var(--secondary-color){% endif %};">
+                        {% if competition.is_active %}Active{% else %}Inactive{% endif %}
+                    </div>
+                </div>
+            </div>
+
+            <div style="text-align: center;">
+                <a href="{% url 'standings_competition' competition.id %}" class="btn btn-primary" style="width: 100%;">
+                    View Standings
+                </a>
+            </div>
+        </div>
+        {% empty %}
+        <div class="card" style="grid-column: 1 / -1; text-align: center; padding: 60px;">
+            <h3 style="color: var(--text-light); margin-bottom: 15px;">No Competitions Available</h3>
+            <p style="color: var(--text-light); opacity: 0.7;">Competitions will be created by administrators</p>
+        </div>
+        {% endfor %}
+    </div>
+</div>
+{% endblock %}

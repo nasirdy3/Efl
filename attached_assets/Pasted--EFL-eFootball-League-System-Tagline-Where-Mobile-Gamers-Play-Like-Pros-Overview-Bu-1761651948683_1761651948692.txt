@@ -1,0 +1,326 @@
+🏆 EFL — eFootball League System
+
+Tagline: Where Mobile Gamers Play Like Pros
+
+
+---
+
+🎯 Overview
+
+Build a complete eFootball League System (EFL) using Django (backend) and Flutter (mobile app frontend).
+The platform should simulate a professional online gaming league for mobile players of Konami eFootball, featuring multiple tournaments, verified players, real-time standings, match recordings, fan experiences, and live communication.
+
+The experience must feel like an actual gaming league system, not just another sports app — combining the look, feel, and excitement of competitive eFootball events.
+
+
+---
+
+⚙️ System Architecture
+
+1. Backend: Django (Python) — API, Admin control, data management.
+
+
+2. Frontend Web: Django templates for public website and admin portal.
+
+
+3. Mobile App: Flutter (Android-first) — for Players and Fans.
+
+
+4. Media Hosting: Cloudinary for all media (videos, images, highlights).
+
+
+5. Voice & Chat: WebRTC or similar for real-time voice and chat, auto-deleted after each event.
+
+
+
+All roles — Admins, Players, and Fans — connect through one unified backend.
+
+
+---
+
+🧩 USER ROLES
+
+👑 Admin
+
+Approves and verifies player registrations.
+
+Creates and manages multiple leagues and tournaments (e.g., EFL Super Cup, EFL Premier, EFL Champions League).
+
+Assigns moderators to review fair play, disputes, and manage live chats.
+
+Controls fixtures, results, and leaderboard resets.
+
+Can suspend or warn players for misconduct.
+
+
+🎮 Player
+
+Registers and awaits admin approval.
+
+Joins assigned leagues or tournaments after verification.
+
+Plays matches, records gameplay (video + audio).
+
+Uses voice chat during matches for communication.
+
+Uploads highlights or gameplay clips after each fixture.
+
+Can chat with fans and players during league events.
+
+
+🙌 Fan
+
+Registers to follow tournaments, view standings, and interact.
+
+Can comment, react, and chat during live matches (text or short voice).
+
+Fan voice and text chats auto-delete after event ends.
+
+May later request to become a Player (subject to admin approval).
+
+Has profile badges, reactions, and favorite player features.
+
+
+
+---
+
+🏟️ CORE FEATURES
+
+🧍 Player & Fan Registration
+
+Registration via username, email, or phone number.
+
+Two account types: Fan or Player.
+
+Player approval required by admin before participation.
+
+Player profile includes: avatar, team name, device type, location, stats.
+
+Fan profile includes: favorite club, engagement badges, activity level.
+
+
+⚽ League & Tournament Management
+
+Admin can create multiple leagues or seasons.
+
+Types: Round-robin, knockout, or group stages.
+
+Fixtures auto-generated.
+
+Each fixture contains: Match ID, home/away players, date, time, and result.
+
+Real-time match status (Upcoming, Ongoing, Completed).
+
+Auto-calculation of points, rankings, and progression.
+
+
+🏆 League Standings
+
+Auto-updated leaderboard after verified match results.
+
+Columns: Played, Wins, Draws, Losses, GF, GA, GD, Points.
+
+Auto tie-breakers (goal difference, head-to-head).
+
+Animated leaderboard cards for top performers.
+
+
+🎥 Match Recording & Verification
+
+Player taps “Start Match” → auto-starts screen recording.
+
+Video + sound recorded locally, then uploaded to Cloudinary after match.
+
+Admin reviews recording for fair play before result approval.
+
+Backup upload option for screenshots if video fails.
+
+All videos compressed automatically for upload.
+
+
+🗣️ Voice & Chat System
+
+Real-time voice chat between players during matches (via WebRTC).
+
+Fixture-specific temporary voice rooms (deleted post-match).
+
+Text + short voice chats for Fans and Players in match rooms.
+
+Auto-deletion of chat and voice data after event completion.
+
+Admins and moderators can delete or mute users in real time.
+
+
+☁️ Cloud Media Integration
+
+Cloudinary handles all uploads (videos, images, highlights).
+
+Django stores URLs and metadata.
+
+Automatic thumbnail generation and compression.
+
+Video highlights displayed on web and app homepages.
+
+
+📅 Fixtures & Results
+
+Interactive fixture calendar per league.
+
+Live score updates and status (ongoing, completed).
+
+Completed fixtures display match summary, scoreline, and video link.
+
+Historical archives of past seasons and highlights.
+
+
+📊 Admin Dashboard
+
+Approve new players and manage leagues.
+
+Assign moderators to handle disputes and fair play reviews.
+
+Manage fixtures, results, and chat moderation.
+
+Analytics dashboard for total matches, goals, fair play, and player engagement.
+
+Create new seasons, award trophies, and reset standings.
+
+
+🧾 Public Website
+
+Home: Display live matches, league standings, and highlights.
+
+“Live Now”: Show active fixtures with live scores.
+
+“Top Players of the Week”: Animated ranking cards.
+
+Highlights Gallery: Video clips hosted via Cloudinary.
+
+Registration and Join pages for Players and Fans.
+
+Pages: Sponsors, Partners, About EFL, Contact.
+
+
+
+---
+
+📱 Flutter Mobile App
+
+Player Experience:
+
+Dashboard with fixtures, next match, results, and ranking chart.
+
+“Start Match” → triggers match recording and voice chat.
+
+Auto-upload to Cloudinary after completion.
+
+Notifications for match schedules, chat messages, approvals.
+
+
+Fan Experience:
+
+Follow favorite players or teams.
+
+Watch match highlights and comment live.
+
+Participate in live chatrooms with emojis, reactions, and short voice clips.
+
+Receive push notifications for new highlights and events.
+
+
+Admin/Moderator Access (via App or Web):
+
+Review matches, approve uploads, manage disputes.
+
+Control player or fan bans, and mute chat rooms.
+
+
+
+---
+
+🎨 Design & Brand Identity
+
+Visual Style:
+
+Inspired by eFootball / FIFA menu systems.
+
+Main Colors:
+
+Royal Blue (#0047AB) — trust, power, and depth.
+
+Crimson Red (#DC143C) — energy and competition.
+
+Golden Yellow (#FFD700) — victory and ranking highlight.
+
+Dark Charcoal (#121212) — contrast and focus.
+
+
+
+UI/UX Features:
+
+Futuristic neon highlights (blue-red-gold combination).
+
+3D player cards with glow effects.
+
+Hover transitions, subtle motion animations, and crowd sound cues.
+
+Consistent dark sports theme with vibrant contrast.
+
+Fonts: Orbitron (headings) and Poppins (content).
+
+Realistic sound FX for menu selections and match transitions.
+
+
+
+---
+
+🧠 Technical Features
+
+RESTful API for Flutter ↔ Django sync.
+
+Redis caching for faster leaderboard updates.
+
+Celery for background media tasks (video verification).
+
+Match dispute and report system.
+
+Player of the Week animations.
+
+Trophies, medals, and achievement cards.
+
+Email and SMS notifications.
+
+Secure handling of all media and chat sessions.
+
+Voice and text data automatically deleted after each event (not stored).
+
+
+
+---
+
+🔔 Summary
+
+EFL — eFootball League System is a professional-grade online gaming competition system that brings structure, fairness, and excitement to mobile eFootball.
+
+It includes:
+
+Verified Player System
+
+Fan Interaction & Voice Chat
+
+Real-Time Leagues & Tournaments
+
+Screen Recording & Fair Play Verification
+
+Live Leaderboards & Highlights
+
+Cloud Media Integration (Cloudinary)
+
+Moderation & Admin Control
+
+Immersive Game-Like UI/UX
+
+
+The platform must be visually immersive, technically strong, and socially engaging 
+
+All communication data (text, voice) should auto-delete after each match, but all videos with sound must be saved for official records and public highlights.

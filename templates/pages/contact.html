@@ -1,0 +1,87 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Contact Us - EFL Platform{% endblock %}
+
+{% block content %}
+<div class="container py-5">
+    <div class="row">
+        <div class="col-lg-8 mx-auto">
+            <h1 class="display-4 mb-4 text-center" style="color: #0047AB; font-family: 'Orbitron', sans-serif;">Contact Us</h1>
+            <p class="lead text-center text-white mb-5">Have questions? We'd love to hear from you.</p>
+
+            <div class="row mb-5">
+                <div class="col-md-4 mb-3">
+                    <div class="card bg-dark text-white text-center h-100">
+                        <div class="card-body">
+                            <div class="mb-3" style="font-size: 48px; color: #8B00FF;">📧</div>
+                            <h5>Email</h5>
+                            <p class="text-muted">support@efl-platform.com</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4 mb-3">
+                    <div class="card bg-dark text-white text-center h-100">
+                        <div class="card-body">
+                            <div class="mb-3" style="font-size: 48px; color: #8B00FF;">💬</div>
+                            <h5>Discord</h5>
+                            <p class="text-muted">Join our community</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4 mb-3">
+                    <div class="card bg-dark text-white text-center h-100">
+                        <div class="card-body">
+                            <div class="mb-3" style="font-size: 48px; color: #8B00FF;">🐦</div>
+                            <h5>Twitter</h5>
+                            <p class="text-muted">@EFL_Platform</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card bg-dark text-white">
+                <div class="card-body p-4">
+                    <h3 class="mb-4" style="color: #8B00FF;">Send us a Message</h3>
+                    <form method="post" action="#">
+                        {% csrf_token %}
+                        <div class="mb-3">
+                            <label for="name" class="form-label">Name</label>
+                            <input type="text" class="form-control bg-dark text-white border-secondary" id="name" name="name" required>
+                        </div>
+                        <div class="mb-3">
+                            <label for="email" class="form-label">Email</label>
+                            <input type="email" class="form-control bg-dark text-white border-secondary" id="email" name="email" required>
+                        </div>
+                        <div class="mb-3">
+                            <label for="subject" class="form-label">Subject</label>
+                            <select class="form-select bg-dark text-white border-secondary" id="subject" name="subject">
+                                <option value="general">General Inquiry</option>
+                                <option value="support">Technical Support</option>
+                                <option value="partnership">Partnership</option>
+                                <option value="sponsorship">Sponsorship</option>
+                                <option value="report">Report Issue</option>
+                            </select>
+                        </div>
+                        <div class="mb-3">
+                            <label for="message" class="form-label">Message</label>
+                            <textarea class="form-control bg-dark text-white border-secondary" id="message" name="message" rows="5" required></textarea>
+                        </div>
+                        <button type="submit" class="btn btn-primary btn-lg w-100">Send Message</button>
+                    </form>
+                </div>
+            </div>
+
+            <div class="text-center mt-5">
+                <h4 class="text-white mb-3">Follow Us</h4>
+                <div class="d-flex justify-content-center gap-3">
+                    <a href="#" class="btn btn-outline-light btn-lg"><i class="fab fa-twitter"></i></a>
+                    <a href="#" class="btn btn-outline-light btn-lg"><i class="fab fa-discord"></i></a>
+                    <a href="#" class="btn btn-outline-light btn-lg"><i class="fab fa-youtube"></i></a>
+                    <a href="#" class="btn btn-outline-light btn-lg"><i class="fab fa-instagram"></i></a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

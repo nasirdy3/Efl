@@ -1,0 +1,72 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}About EFL - eFootball League{% endblock %}
+
+{% block content %}
+<div class="container py-5">
+    <div class="row">
+        <div class="col-lg-8 mx-auto">
+            <h1 class="display-4 mb-4 text-center" style="color: #0047AB; font-family: 'Orbitron', sans-serif;">About EFL Platform</h1>
+            
+            <div class="card bg-dark text-white mb-4">
+                <div class="card-body">
+                    <h2 class="h3 mb-3" style="color: #8B00FF;">Our Mission</h2>
+                    <p>EFL (eFootball League Platform) is a professional-grade gaming league system designed to elevate mobile eFootball competitions to the next level. We provide a structured, fair, and engaging platform where players can compete like pros.</p>
+                </div>
+            </div>
+
+            <div class="card bg-dark text-white mb-4">
+                <div class="card-body">
+                    <h2 class="h3 mb-3" style="color: #8B00FF;">What We Offer</h2>
+                    <ul>
+                        <li>⚽ Structured league and tournament management</li>
+                        <li>🏆 Real-time standings and leaderboards</li>
+                        <li>📹 Match recording and highlight sharing</li>
+                        <li>💬 Live chat and voice communication</li>
+                        <li>🎮 Fair play detection and moderation</li>
+                        <li>📱 Mobile-first experience with Flutter app</li>
+                        <li>🎯 Fan zone with polls, predictions, and MVP voting</li>
+                        <li>🏅 XP system, achievements, and badges</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="card bg-dark text-white mb-4">
+                <div class="card-body">
+                    <h2 class="h3 mb-3" style="color: #8B00FF;">Our Values</h2>
+                    <div class="row">
+                        <div class="col-md-6">
+                            <h4 class="text-info">Fair Play</h4>
+                            <p>We use AI-powered detection to ensure every match is played fairly and honestly.</p>
+                        </div>
+                        <div class="col-md-6">
+                            <h4 class="text-info">Community</h4>
+                            <p>Building a vibrant community of players and fans who share the passion for eFootball.</p>
+                        </div>
+                        <div class="col-md-6 mt-3">
+                            <h4 class="text-info">Professionalism</h4>
+                            <p>Bringing esports-level professionalism to mobile eFootball competitions.</p>
+                        </div>
+                        <div class="col-md-6 mt-3">
+                            <h4 class="text-info">Innovation</h4>
+                            <p>Continuously improving with the latest technology and features.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card bg-dark text-white">
+                <div class="card-body text-center">
+                    <h2 class="h3 mb-3" style="color: #8B00FF;">Join the EFL Community</h2>
+                    <p>Whether you're a competitive player or a passionate fan, there's a place for you in EFL.</p>
+                    <div class="mt-4">
+                        <a href="{% url 'register' %}" class="btn btn-primary btn-lg mx-2">Join as Player</a>
+                        <a href="{% url 'register' %}" class="btn btn-outline-light btn-lg mx-2">Join as Fan</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

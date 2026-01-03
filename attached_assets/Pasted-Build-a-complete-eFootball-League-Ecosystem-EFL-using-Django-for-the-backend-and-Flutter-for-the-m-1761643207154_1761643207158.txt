@@ -1,0 +1,388 @@
+Build a complete eFootball League Ecosystem (EFL) using Django for the backend and Flutter for the mobile app frontend.
+
+The platform, called EFL (eFootball League), should simulate a professional global online gaming league for mobile players of Konami eFootball, featuring tournaments, live standings, match recordings, fan engagement, and administrative moderation.
+
+The experience should visually and functionally feel like a next-generation football game environment, not a typical website or app.
+
+
+---
+
+🌍 System Overview
+
+The ecosystem must include:
+
+1. Django Web Backend — core data management, admin control, API, and logic.
+
+
+2. Flutter Mobile App (Android-first) — immersive experience for players and fans.
+
+
+3. Web Dashboard — a game-style interface for players, fans, and administrators.
+
+
+
+All roles — Admin, Player, and Fan — connect through a single unified backend.
+
+
+---
+
+🎮 Core Concept
+
+EFL (eFootball League) is a mobile-first competitive gaming system built for eFootball players.
+
+Players register, get approved, and compete in structured leagues or tournaments.
+Fans follow matches, react, and engage with players.
+Admins and moderators manage fair play, schedule fixtures, and verify results.
+Gameplay is documented with recorded videos uploaded directly to the cloud.
+
+The environment combines the feel of a professional football league with the social energy of an esports platform.
+
+
+---
+
+👥 User Roles
+
+👑 1. Admin
+
+Approves player registrations.
+
+Creates and manages leagues, cups, and tournaments.
+
+Assigns moderators to review matches and monitor fair play.
+
+Reviews uploaded or auto-recorded match videos.
+
+Can suspend players or disqualify matches.
+
+Controls all chat moderation and system announcements.
+
+
+🎮 2. Player
+
+Registers with profile and waits for Admin approval before joining any league.
+
+Can join tournaments, play matches, and upload gameplay automatically.
+
+Accesses voice chat during matches.
+
+Interacts with fans and other players in moderated chat rooms.
+
+Earns stats, rankings, and awards based on match results.
+
+
+🙌 3. Fan
+
+Registers to follow leagues, comment on matches, and support players.
+
+Engages in pre-match or post-match chats and reacts to highlights.
+
+Can favorite teams or players and earn engagement badges.
+
+Fans cannot play unless upgraded and approved as Players.
+
+
+
+---
+
+⚙️ Core Features
+
+🧍‍♂️ 1. Registration and Verification
+
+Dual registration paths: Fan or Player.
+
+Players must be approved by Admin.
+
+Profiles include avatar, team name, device, and region.
+
+Fans show favorite clubs and achievements.
+
+Verification system for identity and fair play credibility.
+
+
+
+---
+
+⚽️ 2. League and Tournament Management
+
+Admin can create multiple competitions: Super Cup, Champions League, La Liga, etc.
+
+Automatic fixture generator: round-robin, knockout, or group stages.
+
+Each fixture includes:
+
+Match ID
+
+Home/Away players
+
+Date & Time
+
+Status (Pending, Ongoing, Completed)
+
+
+Real-time updates after verification.
+
+Auto point calculation, rankings, and standings update.
+
+
+
+---
+
+🏆 3. League Table and Standings
+
+Auto-updating dynamic standings.
+
+Stats columns: Played, Wins, Draws, Losses, GF, GA, GD, Points.
+
+Tie-breaking by goal difference or head-to-head.
+
+Animated leaderboard cards and glowing badges for top players.
+
+Filters by league, season, or division.
+
+
+
+---
+
+🎥 4. Match Recording and Upload
+
+Before a match, the Flutter app requests screen recording permission.
+
+Recording starts automatically once the match begins and stops when it ends.
+
+Video uploads directly to Cloudinary with metadata (fixture ID, players, timestamp).
+
+Automatic compression before upload.
+
+Admin reviews the recording to verify results and fair play.
+
+Voice from the match is included in the video, but no text or chat logs are saved.
+
+All chat messages (voice/text) are temporary — deleted automatically after the event.
+
+
+
+---
+
+🗣️ 5. Voice and Chat Communication
+
+🔊 Player Voice Chat
+
+Players can use live voice chat via WebRTC during matches.
+
+Temporary audio room auto-created for each fixture.
+
+Ends automatically when the match concludes.
+
+Mute/unmute and connection indicators available.
+
+
+💬 Fan and Player Chat
+
+Every fixture has a chat room:
+
+Pre-Match: Fans and players discuss before kickoff.
+
+Live Match: Chat during gameplay (moderated).
+
+Post-Match: Room closes after result verification.
+
+
+Reactions, emojis, and short voice clips supported.
+
+Admins or moderators can delete, mute, or ban users.
+
+All chat content is ephemeral — auto-deleted after the event ends.
+
+
+
+---
+
+☁️ 6. Cloud Integration
+
+Use Cloudinary for all media uploads (videos, thumbnails, avatars).
+
+Django stores URLs and metadata.
+
+Automatic compression, thumbnails, and optimization.
+
+Public highlights gallery powered by Cloudinary-hosted videos.
+
+
+
+---
+
+📅 7. Fixtures and Results
+
+Interactive calendar view with filters by date, division, or competition.
+
+Match page shows:
+
+Player names
+
+Scoreline
+
+Recording link
+
+Match stats summary.
+
+
+Archived results by season or league.
+
+
+
+---
+
+🎨 8. Game-Style Interface
+
+Inspired by PES/FIFA menus with:
+
+Dark, futuristic theme
+
+Neon blue/red/green highlights
+
+Stadium background visuals
+
+Hover sound effects and page animations
+
+
+Player cards with glowing edges and rank icons.
+
+“Match In Progress” live animation with scoreboard.
+
+
+
+---
+
+🧠 9. Admin Dashboard
+
+Approve or reject new player registrations.
+
+Create and manage leagues or tournaments.
+
+Add moderators and assign review duties.
+
+Review match recordings, verify results.
+
+Analytics: total matches, goals, player stats, and fair play metrics.
+
+Create new seasons, reset leaderboards, assign digital trophies.
+
+
+
+---
+
+🧾 10. Public Website Pages
+
+Home Page: Live matches, standings, and top highlights.
+
+Live Now: Matches in progress with animated scorelines.
+
+Top Players: Weekly leaderboard auto-updated.
+
+Highlights Gallery: Videos embedded from Cloudinary.
+
+Join EFL: Player/Fan registration gateway.
+
+Sponsors, Partners, About, and Contact sections.
+
+
+
+---
+
+📱 11. Flutter Mobile App
+
+Player/Fan login and registration.
+
+Admin approval notification for player accounts.
+
+Player Dashboard: Next match, results, rank, and chart.
+
+Fan Dashboard: Follow leagues, comment, and view highlights.
+
+“Start Match” triggers recording and voice chat session.
+
+Automatic upload to Cloudinary when the match ends.
+
+Push notifications for:
+
+Fixture updates
+
+Invitations
+
+Chat messages
+
+New highlights.
+
+
+Same neon UI theme as the website.
+
+
+
+---
+
+🧩 12. System Integrations and Tech Stack
+
+Backend: Django + Django Rest Framework.
+
+Frontend (App): Flutter (Android-first, iOS optional).
+
+Database: PostgreSQL or SQLite for MVP.
+
+Media: Cloudinary.
+
+Real-Time: WebRTC for voice + WebSockets for live updates.
+
+Background Tasks: Celery or Django-Q for video verification.
+
+Cache: Redis for standings and leaderboards.
+
+Notifications: Firebase Cloud Messaging (FCM).
+
+
+
+---
+
+💎 13. Design System
+
+Fonts: Orbitron, Poppins, Roboto Mono.
+
+Color Scheme: Dark base + Neon accents (blue, red, green).
+
+Buttons glow with hover effects.
+
+Smooth transitions and game-like animations.
+
+Sound-based feedback for buttons and actions.
+
+Consistent design across mobile app and web portal.
+
+
+
+---
+
+🧾 Summary
+
+Build EFL — eFootball League, a complete gaming league ecosystem using Django and Flutter, with:
+
+Admin approval workflow
+
+Player and fan experiences
+
+Real-time standings
+
+League/tournament management
+
+Automatic screen recording and upload
+
+Live voice and chat during matches
+
+Auto-deleted chat logs for privacy
+
+Neon, futuristic interface
+
+Cloud storage for all highlights
+
+Push notifications and live stats
+
+
+The result should feel like a professional, game-driven, esports management experience — blending competition, technology, and entertainment seamlessly within a unified Django–Flutter system

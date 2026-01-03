@@ -1,0 +1,99 @@
+{% extends 'base.html' %}
+
+{% block title %}{{ fixture.match_id }} - EFL{% endblock %}
+
+{% block content %}
+<div class="container">
+    <div class="match-card" style="margin-bottom: 30px;">
+        <div class="match-header">
+            <span class="match-competition">{{ fixture.competition.name }}</span>
+            {% if fixture.status == 'ongoing' %}
+            <span class="live-indicator">LIVE</span>
+            {% else %}
+            <span style="font-family: 'Roboto Mono', monospace; font-size: 0.85rem; color: var(--accent-color);">
+                {{ fixture.get_status_display }}
+            </span>
+            {% endif %}
+        </div>
+        
+        <div class="match-players">
+            <div style="flex: 1;">
+                <a href="{% url 'player_profile' fixture.home_player.id %}" style="text-decoration: none;">
+                    <div class="player-name">{{ fixture.home_player.username }}</div>
+                    <div style="font-size: 0.85rem; color: var(--text-light); opacity: 0.7;">{{ fixture.home_player.team_name|default:"HOME" }}</div>
+                </a>
+            </div>
+            <div class="match-score">
+                {% if fixture.home_score is not None and fixture.away_score is not None %}
+                    {{ fixture.home_score }} - {{ fixture.away_score }}
+                {% else %}
+                    VS
+                {% endif %}
+            </div>
+            <div style="flex: 1; text-align: right;">
+                <a href="{% url 'player_profile' fixture.away_player.id %}" style="text-decoration: none;">
+                    <div class="player-name">{{ fixture.away_player.username }}</div>
+                    <div style="font-size: 0.85rem; color: var(--text-light); opacity: 0.7;">{{ fixture.away_player.team_name|default:"AWAY" }}</div>
+                </a>
+            </div>
+        </div>
+
+        <div style="margin-top: 20px; padding-top: 20px; border-top: 1px solid rgba(0, 212, 255, 0.2);">
+            <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 15px; text-align: center;">
+                <div>
+                    <div style="font-size: 0.85rem; color: var(--text-light); opacity: 0.7;">Scheduled</div>
+                    <div style="color: var(--text-white); font-weight: 600;">{{ fixture.scheduled_time|date:"M d, H:i" }}</div>
+                </div>
+                {% if fixture.actual_start_time %}
+                <div>
+                    <div style="font-size: 0.85rem; color: var(--text-light); opacity: 0.7;">Started</div>
+                    <div style="color: var(--text-white); font-weight: 600;">{{ fixture.actual_start_time|date:"H:i" }}</div>
+                </div>
+                {% endif %}
+                {% if fixture.verified_by %}
+                <div>
+                    <div style="font-size: 0.85rem; color: var(--text-light); opacity: 0.7;">Verified</div>
+                    <div style="color: var(--accent-color); font-weight: 600;">✓ {{ fixture.verified_by.username }}</div>
+                </div>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+
+    {% if goals %}
+    <div class="card" style="margin-bottom: 30px;">
+        <h3 style="font-family: 'Orbitron', sans-serif; color: var(--primary-color); margin-bottom: 15px;">⚽ Goals</h3>
+        {% for goal in goals %}
+        <div style="padding: 10px; border-left: 3px solid var(--accent-color); margin-bottom: 10px; background: rgba(0, 255, 136, 0.05);">
+            <span style="font-weight: 600; color: var(--text-white);">{{ goal.player.username }}</span>
+            <span style="margin: 0 10px; color: var(--text-light); opacity: 0.7;">•</span>
+            <span style="color: var(--accent-color); font-weight: 600;">{{ goal.minute }}'</span>
+        </div>
+        {% endfor %}
+    </div>
+    {% endif %}
+
+    {% if recordings %}
+    <div class="card">
+        <h3 style="font-family: 'Orbitron', sans-serif; color: var(--primary-color); margin-bottom: 15px;">🎥 Match Recordings</h3>
+        {% for recording in recordings %}
+        <div style="padding: 15px; background: rgba(0, 212, 255, 0.05); border-radius: 8px; margin-bottom: 10px;">
+            <div style="display: flex; justify-content: space-between; align-items: center;">
+                <div>
+                    <div style="font-weight: 600; color: var(--text-white);">{{ recording.title|default:"Match Recording" }}</div>
+                    <div style="font-size: 0.85rem; color: var(--text-light); opacity: 0.7;">
+                        Uploaded {{ recording.uploaded_at|timesince }} ago • {{ recording.views_count }} views
+                    </div>
+                </div>
+                {% if recording.cloudinary_url %}
+                <a href="{{ recording.cloudinary_url }}" target="_blank" class="btn btn-primary" style="font-size: 0.85rem;">
+                    Watch
+                </a>
+                {% endif %}
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+    {% endif %}
+</div>
+{% endblock %}

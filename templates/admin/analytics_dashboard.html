@@ -1,0 +1,240 @@
+{% extends 'admin/base_site.html' %}
+{% load static %}
+
+{% block title %}Analytics Dashboard - EFL Admin{% endblock %}
+
+{% block extrastyle %}
+<style>
+    .dashboard-card {
+        background: #f8f9fa;
+        border-radius: 8px;
+        padding: 20px;
+        margin-bottom: 20px;
+        box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+    }
+    .metric-card {
+        background: white;
+        border-left: 4px solid #0047AB;
+        padding: 15px;
+        margin-bottom: 15px;
+        border-radius: 4px;
+    }
+    .metric-card.success {
+        border-left-color: #28a745;
+    }
+    .metric-card.warning {
+        border-left-color: #ffc107;
+    }
+    .metric-card.danger {
+        border-left-color: #dc3545;
+    }
+    .metric-value {
+        font-size: 32px;
+        font-weight: bold;
+        color: #0047AB;
+    }
+    .metric-label {
+        font-size: 14px;
+        color: #666;
+        margin-top: 5px;
+    }
+    .table-responsive {
+        overflow-x: auto;
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+<h1 style="color: #0047AB; margin-bottom: 30px;">📊 EFL Analytics Dashboard</h1>
+
+<div class="row" style="display: flex; flex-wrap: wrap; margin: 0 -10px;">
+    <!-- User Metrics -->
+    <div style="flex: 0 0 25%; padding: 0 10px;">
+        <div class="metric-card">
+            <div class="metric-value">{{ total_users }}</div>
+            <div class="metric-label">Total Users</div>
+            <small style="color: #28a745;">+{{ new_users_7d }} this week</small>
+        </div>
+    </div>
+    
+    <div style="flex: 0 0 25%; padding: 0 10px;">
+        <div class="metric-card success">
+            <div class="metric-value">{{ total_players }}</div>
+            <div class="metric-label">Total Players</div>
+            <small>{{ approved_players }} approved</small>
+        </div>
+    </div>
+    
+    <div style="flex: 0 0 25%; padding: 0 10px;">
+        <div class="metric-card">
+            <div class="metric-value">{{ total_matches }}</div>
+            <div class="metric-label">Total Matches</div>
+            <small style="color: #28a745;">{{ completed_matches }} completed</small>
+        </div>
+    </div>
+    
+    <div style="flex: 0 0 25%; padding: 0 10px;">
+        <div class="metric-card success">
+            <div class="metric-value">{{ active_competitions }}</div>
+            <div class="metric-label">Active Competitions</div>
+            <small>{{ total_competitions }} total</small>
+        </div>
+    </div>
+</div>
+
+<!-- Match Status -->
+<div class="dashboard-card">
+    <h2 style="color: #0047AB; margin-bottom: 15px;">Match Status</h2>
+    <div class="row" style="display: flex; flex-wrap: wrap; margin: 0 -10px;">
+        <div style="flex: 0 0 33.333%; padding: 0 10px;">
+            <div class="metric-card">
+                <div class="metric-value">{{ ongoing_matches }}</div>
+                <div class="metric-label">Live Matches</div>
+            </div>
+        </div>
+        <div style="flex: 0 0 33.333%; padding: 0 10px;">
+            <div class="metric-card">
+                <div class="metric-value">{{ scheduled_matches }}</div>
+                <div class="metric-label">Scheduled</div>
+            </div>
+        </div>
+        <div style="flex: 0 0 33.333%; padding: 0 10px;">
+            <div class="metric-card">
+                <div class="metric-value">{{ matches_7d }}</div>
+                <div class="metric-label">This Week</div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Content Metrics -->
+<div class="dashboard-card">
+    <h2 style="color: #0047AB; margin-bottom: 15px;">Content & Engagement</h2>
+    <div class="row" style="display: flex; flex-wrap: wrap; margin: 0 -10px;">
+        <div style="flex: 0 0 25%; padding: 0 10px;">
+            <div class="metric-card">
+                <div class="metric-value">{{ total_recordings }}</div>
+                <div class="metric-label">Total Recordings</div>
+            </div>
+        </div>
+        <div style="flex: 0 0 25%; padding: 0 10px;">
+            <div class="metric-card">
+                <div class="metric-value">{{ public_highlights }}</div>
+                <div class="metric-label">Public Highlights</div>
+            </div>
+        </div>
+        <div style="flex: 0 0 25%; padding: 0 10px;">
+            <div class="metric-card">
+                <div class="metric-value">{{ total_views|default:0 }}</div>
+                <div class="metric-label">Total Views</div>
+            </div>
+        </div>
+        <div style="flex: 0 0 25%; padding: 0 10px;">
+            <div class="metric-card">
+                <div class="metric-value">{{ total_messages|default:0 }}</div>
+                <div class="metric-label">Chat Messages</div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Pending Approvals -->
+{% if pending_players > 0 %}
+<div class="dashboard-card">
+    <h2 style="color: #ffc107; margin-bottom: 15px;">⚠️ Pending Player Approvals ({{ pending_players }})</h2>
+    <table class="table" style="width: 100%; border-collapse: collapse;">
+        <thead>
+            <tr style="background: #f8f9fa;">
+                <th style="padding: 10px; text-align: left; border-bottom: 2px solid #dee2e6;">Username</th>
+                <th style="padding: 10px; text-align: left; border-bottom: 2px solid #dee2e6;">Email</th>
+                <th style="padding: 10px; text-align: left; border-bottom: 2px solid #dee2e6;">Joined</th>
+                <th style="padding: 10px; text-align: left; border-bottom: 2px solid #dee2e6;">Action</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for user in pending_approvals %}
+            <tr>
+                <td style="padding: 10px; border-bottom: 1px solid #dee2e6;">{{ user.username }}</td>
+                <td style="padding: 10px; border-bottom: 1px solid #dee2e6;">{{ user.email }}</td>
+                <td style="padding: 10px; border-bottom: 1px solid #dee2e6;">{{ user.date_joined|date:"M d, Y" }}</td>
+                <td style="padding: 10px; border-bottom: 1px solid #dee2e6;">
+                    <a href="/admin/users/user/{{ user.id }}/change/" style="color: #0047AB;">Review</a>
+                </td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+{% endif %}
+
+<!-- Top Players -->
+<div class="dashboard-card">
+    <h2 style="color: #0047AB; margin-bottom: 15px;">🏆 Top Players</h2>
+    <table class="table" style="width: 100%; border-collapse: collapse;">
+        <thead>
+            <tr style="background: #f8f9fa;">
+                <th style="padding: 10px; text-align: left; border-bottom: 2px solid #dee2e6;">Rank</th>
+                <th style="padding: 10px; text-align: left; border-bottom: 2px solid #dee2e6;">Player</th>
+                <th style="padding: 10px; text-align: left; border-bottom: 2px solid #dee2e6;">Wins</th>
+                <th style="padding: 10px; text-align: left; border-bottom: 2px solid #dee2e6;">Goals</th>
+                <th style="padding: 10px; text-align: left; border-bottom: 2px solid #dee2e6;">XP</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for player in top_players %}
+            <tr>
+                <td style="padding: 10px; border-bottom: 1px solid #dee2e6;">{{ forloop.counter }}</td>
+                <td style="padding: 10px; border-bottom: 1px solid #dee2e6;">
+                    <a href="/admin/users/user/{{ player.id }}/change/" style="color: #0047AB;">{{ player.username }}</a>
+                </td>
+                <td style="padding: 10px; border-bottom: 1px solid #dee2e6;">{{ player.wins }}</td>
+                <td style="padding: 10px; border-bottom: 1px solid #dee2e6;">{{ player.goals_for }}</td>
+                <td style="padding: 10px; border-bottom: 1px solid #dee2e6;">{{ player.xp_points }}</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+
+<!-- Recent Activity -->
+<div class="row" style="display: flex; flex-wrap: wrap; margin: 0 -10px;">
+    <div style="flex: 0 0 50%; padding: 0 10px;">
+        <div class="dashboard-card">
+            <h2 style="color: #0047AB; margin-bottom: 15px;">Recent Matches</h2>
+            <table class="table" style="width: 100%; border-collapse: collapse; font-size: 14px;">
+                <tbody>
+                    {% for match in recent_matches %}
+                    <tr>
+                        <td style="padding: 8px; border-bottom: 1px solid #dee2e6;">
+                            <a href="/admin/matches/fixture/{{ match.id }}/change/" style="color: #0047AB;">{{ match.match_id }}</a>
+                        </td>
+                        <td style="padding: 8px; border-bottom: 1px solid #dee2e6;">{{ match.status }}</td>
+                        <td style="padding: 8px; border-bottom: 1px solid #dee2e6;">{{ match.created_at|date:"M d" }}</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+    
+    <div style="flex: 0 0 50%; padding: 0 10px;">
+        <div class="dashboard-card">
+            <h2 style="color: #0047AB; margin-bottom: 15px;">Recent Signups</h2>
+            <table class="table" style="width: 100%; border-collapse: collapse; font-size: 14px;">
+                <tbody>
+                    {% for user in recent_users %}
+                    <tr>
+                        <td style="padding: 8px; border-bottom: 1px solid #dee2e6;">
+                            <a href="/admin/users/user/{{ user.id }}/change/" style="color: #0047AB;">{{ user.username }}</a>
+                        </td>
+                        <td style="padding: 8px; border-bottom: 1px solid #dee2e6;">{{ user.role }}</td>
+                        <td style="padding: 8px; border-bottom: 1px solid #dee2e6;">{{ user.date_joined|date:"M d" }}</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+
+{% endblock %}

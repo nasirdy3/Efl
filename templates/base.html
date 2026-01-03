@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}EFL — eFootball League System{% endblock %}</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;700;900&family=Poppins:wght@300;400;600;800&family=Roboto+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/static/css/style.css">
+    {% block extra_css %}{% endblock %}
+</head>
+<body>
+    <!-- Animated Background -->
+    <div class="background-overlay"></div>
+    
+    <!-- Particle Effects -->
+    <div class="particles" id="particles"></div>
+    
+    <!-- Enhanced Navigation -->
+    <nav class="main-nav" id="mainNav">
+        <div class="container">
+            <div class="nav-brand">
+                <h1 class="logo">EFL</h1>
+                <span class="tagline">Where Mobile Gamers Play Like Pros</span>
+            </div>
+            
+            <!-- Hamburger Menu Toggle -->
+            <button class="menu-toggle" 
+                    id="menuToggle" 
+                    aria-label="Toggle navigation menu" 
+                    aria-expanded="false"
+                    aria-controls="navMenu">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+            
+            <ul class="nav-menu" id="navMenu" aria-hidden="true" inert>
+                <li><a href="{% url 'home' %}" class="nav-link {% if request.resolver_match.url_name == 'home' %}active{% endif %}">HOME</a></li>
+                <li><a href="{% url 'live_matches' %}" class="nav-link {% if request.resolver_match.url_name == 'live_matches' %}active{% endif %}">LIVE</a></li>
+                <li><a href="{% url 'standings' %}" class="nav-link {% if 'standings' in request.resolver_match.url_name %}active{% endif %}">STANDINGS</a></li>
+                <li><a href="{% url 'competitions' %}" class="nav-link {% if request.resolver_match.url_name == 'competitions' %}active{% endif %}">COMPETITIONS</a></li>
+                <li><a href="{% url 'highlights' %}" class="nav-link {% if request.resolver_match.url_name == 'highlights' %}active{% endif %}">HIGHLIGHTS</a></li>
+                <li><a href="/admin/" class="nav-link">ADMIN</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <main class="main-content fade-in">
+        {% block content %}{% endblock %}
+    </main>
+
+    <footer class="main-footer">
+        <div class="container">
+            <p>&copy; 2025 EFL — eFootball League System. All Rights Reserved.</p>
+            <p class="footer-tagline">Where Mobile Gamers Play Like Pros</p>
+        </div>
+    </footer>
+
+    <script src="/static/js/main.js"></script>
+    {% block extra_js %}{% endblock %}
+</body>
+</html>

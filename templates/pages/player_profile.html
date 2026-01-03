@@ -1,0 +1,68 @@
+{% extends 'base.html' %}
+
+{% block title %}{{ player.username }} - Player Profile{% endblock %}
+
+{% block content %}
+<div class="container">
+    {% if player %}
+    <div class="card" style="margin-bottom: 30px;">
+        <div style="text-align: center; padding: 30px;">
+            <h1 style="font-family: 'Orbitron', sans-serif; font-size: 3rem; background: linear-gradient(135deg, var(--primary-color), var(--accent-color)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; margin-bottom: 10px;">
+                {{ player.username }}
+            </h1>
+            {% if player.team_name %}
+            <div style="font-size: 1.2rem; color: var(--text-light); margin-bottom: 20px;">{{ player.team_name }}</div>
+            {% endif %}
+            <div style="display: inline-flex; gap: 20px; flex-wrap: wrap; justify-content: center;">
+                {% if player.region %}
+                <span style="padding: 8px 16px; background: rgba(0, 212, 255, 0.1); border-radius: 20px; color: var(--primary-color);">📍 {{ player.region }}</span>
+                {% endif %}
+                <span style="padding: 8px 16px; background: rgba(0, 255, 136, 0.1); border-radius: 20px; color: var(--accent-color);">⚡ {{ player.games_played }} Games</span>
+            </div>
+        </div>
+
+        <div style="display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; padding: 30px; border-top: 1px solid rgba(0, 212, 255, 0.2);">
+            <div style="text-align: center;">
+                <div style="font-size: 2rem; font-weight: 700; color: var(--accent-color);">{{ player.wins }}</div>
+                <div style="font-size: 0.85rem; color: var(--text-light); opacity: 0.7;">Wins</div>
+            </div>
+            <div style="text-align: center;">
+                <div style="font-size: 2rem; font-weight: 700; color: var(--text-light);">{{ player.draws }}</div>
+                <div style="font-size: 0.85rem; color: var(--text-light); opacity: 0.7;">Draws</div>
+            </div>
+            <div style="text-align: center;">
+                <div style="font-size: 2rem; font-weight: 700; color: var(--secondary-color);">{{ player.losses }}</div>
+                <div style="font-size: 0.85rem; color: var(--text-light); opacity: 0.7;">Losses</div>
+            </div>
+            <div style="text-align: center;">
+                <div style="font-size: 2rem; font-weight: 700; color: var(--primary-color);">{{ player.goals_for }}</div>
+                <div style="font-size: 0.85rem; color: var(--text-light); opacity: 0.7;">Goals</div>
+            </div>
+        </div>
+    </div>
+
+    {% if recent_matches %}
+    <div class="card">
+        <h3 style="font-family: 'Orbitron', sans-serif; color: var(--primary-color); margin-bottom: 20px;">Recent Matches</h3>
+        {% for match in recent_matches %}
+        <div style="padding: 15px; border-bottom: 1px solid rgba(0, 212, 255, 0.1); display: flex; justify-content: space-between; align-items: center;">
+            <div style="flex: 1;">
+                <div style="font-weight: 600; color: var(--text-white);">{{ match.home_player.username }}</div>
+            </div>
+            <div style="font-family: 'Orbitron', sans-serif; font-size: 1.2rem; font-weight: 700; color: var(--primary-color); min-width: 80px; text-align: center;">
+                {{ match.home_score }} - {{ match.away_score }}
+            </div>
+            <div style="flex: 1; text-align: right;">
+                <div style="font-weight: 600; color: var(--text-white);">{{ match.away_player.username }}</div>
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+    {% endif %}
+    {% else %}
+    <div class="card" style="text-align: center; padding: 60px;">
+        <h3 style="color: var(--text-light);">Player Not Found</h3>
+    </div>
+    {% endif %}
+</div>
+{% endblock %}

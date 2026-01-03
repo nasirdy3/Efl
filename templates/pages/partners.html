@@ -1,0 +1,85 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Our Partners - EFL Platform{% endblock %}
+
+{% block content %}
+<div class="container py-5">
+    <div class="row">
+        <div class="col-12">
+            <h1 class="display-4 mb-4 text-center" style="color: #0047AB; font-family: 'Orbitron', sans-serif;">Our Partners</h1>
+            <p class="lead text-center text-white mb-5">Working together to build the future of mobile esports</p>
+        </div>
+    </div>
+
+    <!-- Technology Partners -->
+    <div class="mb-5">
+        <h2 class="h3 mb-4" style="color: #8B00FF;">🔧 Technology Partners</h2>
+        <div class="row">
+            <div class="col-md-4 mb-4">
+                <div class="card bg-dark text-white h-100">
+                    <div class="card-body">
+                        <h4>Cloudinary</h4>
+                        <p class="text-muted">Media Management Platform</p>
+                        <p>Powering our video upload and streaming infrastructure</p>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-4 mb-4">
+                <div class="card bg-dark text-white h-100">
+                    <div class="card-body">
+                        <h4>Firebase</h4>
+                        <p class="text-muted">Cloud Platform</p>
+                        <p>Enabling real-time push notifications and analytics</p>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-4 mb-4">
+                <div class="card bg-dark text-white h-100">
+                    <div class="card-body">
+                        <h4>Replit</h4>
+                        <p class="text-muted">Development Platform</p>
+                        <p>Hosting and deployment infrastructure</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Community Partners -->
+    <div class="mb-5">
+        <h2 class="h3 mb-4" style="color: #8B00FF;">👥 Community Partners</h2>
+        <div class="row">
+            <div class="col-md-6 mb-4">
+                <div class="card bg-dark text-white h-100">
+                    <div class="card-body">
+                        <h4>Gaming Communities</h4>
+                        <p>Partnering with local and international gaming communities to grow the player base and organize events.</p>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-6 mb-4">
+                <div class="card bg-dark text-white h-100">
+                    <div class="card-body">
+                        <h4>Content Creators</h4>
+                        <p>Collaborating with streamers and content creators to showcase the best eFootball matches and highlights.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Become a Partner -->
+    <div class="row mt-5">
+        <div class="col-lg-8 mx-auto">
+            <div class="card bg-gradient text-white text-center" style="background: linear-gradient(135deg, #8B00FF 0%, #0047AB 100%);">
+                <div class="card-body py-5">
+                    <h2 class="h3 mb-3">Partner with EFL</h2>
+                    <p>Interested in partnering with us? Let's discuss how we can work together.</p>
+                    <a href="{% url 'contact' %}" class="btn btn-light btn-lg mt-3">Get in Touch</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

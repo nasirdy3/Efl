@@ -1,0 +1,82 @@
+{% extends 'base.html' %}
+
+{% block title %}Live Matches - EFL{% endblock %}
+
+{% block content %}
+<div class="container">
+    <h1 class="section-title">⚡ Live & Upcoming Matches</h1>
+
+    {% if live_matches %}
+    <section style="margin-bottom: 50px;">
+        <h2 style="font-family: 'Orbitron', sans-serif; font-size: 1.8rem; color: var(--secondary-color); margin-bottom: 25px;">
+            🔴 LIVE NOW
+        </h2>
+        <div class="grid grid-2">
+            {% for match in live_matches %}
+            <div class="match-card">
+                <div class="match-header">
+                    <span class="match-competition">{{ match.competition.name }}</span>
+                    <span class="live-indicator">LIVE</span>
+                </div>
+                <div class="match-players">
+                    <div style="flex: 1;">
+                        <div class="player-name">{{ match.home_player.username }}</div>
+                        <div style="font-size: 0.85rem; color: var(--text-light); opacity: 0.7;">{{ match.home_player.team_name|default:"HOME" }}</div>
+                    </div>
+                    <div class="match-score">
+                        {{ match.home_score|default:"0" }} - {{ match.away_score|default:"0" }}
+                    </div>
+                    <div style="flex: 1; text-align: right;">
+                        <div class="player-name">{{ match.away_player.username }}</div>
+                        <div style="font-size: 0.85rem; color: var(--text-light); opacity: 0.7;">{{ match.away_player.team_name|default:"AWAY" }}</div>
+                    </div>
+                </div>
+                <div style="text-align: center; margin-top: 15px;">
+                    <a href="{% url 'match_detail' match.id %}" class="btn btn-primary">Watch Live</a>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+    </section>
+    {% endif %}
+
+    <section>
+        <h2 style="font-family: 'Orbitron', sans-serif; font-size: 1.8rem; color: var(--accent-color); margin-bottom: 25px;">
+            📅 UPCOMING MATCHES
+        </h2>
+        <div class="grid grid-2">
+            {% for match in upcoming_matches %}
+            <div class="match-card">
+                <div class="match-header">
+                    <span class="match-competition">{{ match.competition.name }}</span>
+                    <span style="font-family: 'Roboto Mono', monospace; font-size: 0.85rem; color: var(--accent-color);">
+                        {{ match.scheduled_time|date:"M d, Y - H:i" }}
+                    </span>
+                </div>
+                <div class="match-players">
+                    <div style="flex: 1;">
+                        <div class="player-name">{{ match.home_player.username }}</div>
+                        <div style="font-size: 0.85rem; color: var(--text-light); opacity: 0.7;">{{ match.home_player.region|default:"N/A" }}</div>
+                    </div>
+                    <div style="font-size: 1.8rem; color: var(--primary-color); font-weight: 700;">VS</div>
+                    <div style="flex: 1; text-align: right;">
+                        <div class="player-name">{{ match.away_player.username }}</div>
+                        <div style="font-size: 0.85rem; color: var(--text-light); opacity: 0.7;">{{ match.away_player.region|default:"N/A" }}</div>
+                    </div>
+                </div>
+                <div style="text-align: center; margin-top: 15px;">
+                    <a href="{% url 'match_detail' match.id %}" class="btn btn-primary" style="background: linear-gradient(135deg, rgba(0, 212, 255, 0.2), rgba(0, 255, 136, 0.2)); color: var(--primary-color); border: 1px solid var(--primary-color);">
+                        View Details
+                    </a>
+                </div>
+            </div>
+            {% empty %}
+            <div class="card" style="grid-column: 1 / -1; text-align: center; padding: 60px;">
+                <h3 style="color: var(--text-light); margin-bottom: 15px;">No Upcoming Matches</h3>
+                <p style="color: var(--text-light); opacity: 0.7;">Check back later for scheduled fixtures</p>
+            </div>
+            {% endfor %}
+        </div>
+    </section>
+</div>
+{% endblock %}
